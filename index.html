@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersécurité au quotidien — Sécuriser les pratiques numériques des publics · Médiateur Numérique</title>
+<meta name="description" content="Cours de cybersécurité pour stagiaires Médiateur Numérique (RNCP 40695, bloc BC02). Orienté métier : les cas réels rencontrés en EPN, Maison France Services et médiathèque.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Favicon principal -->
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
+
+<style>
+  :root{
+    --obsidian:#0B0E13;
+    --obsidian-2:#11151D;
+    --obsidian-3:#171C26;
+    --obsidian-4:#1F2531;
+    --ivory:#F4F1E8;
+    --ivory-dim:#CDC8BA;
+    --ivory-faint:#9A968B;
+    --gold:#E3C15A;
+    --gold-bright:#F0D584;
+    --gold-deep:#C69A2E;
+    --line:rgba(227,193,90,.20);
+    --line-soft:rgba(227,193,90,.10);
+    --danger:#E88A78;
+    --safe:#8FC79E;
+    --shadow:0 24px 60px -30px rgba(0,0,0,.85);
+    --maxread:44rem;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --body:"Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  body{
+    background:var(--obsidian);
+    color:var(--ivory);
+    font-family:var(--body);
+    font-size:clamp(1.02rem,.6rem + .55vw,1.14rem);
+    line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+
+  /* subtle obsidian grain / vignette */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(227,193,90,.055), transparent 60%),
+      radial-gradient(90% 60% at 100% 100%, rgba(227,193,90,.03), transparent 55%);
+  }
+
+  ::selection{background:var(--gold);color:var(--obsidian)}
+
+  a{color:var(--gold-bright);text-underline-offset:.18em;text-decoration-thickness:1px}
+  a:hover{color:var(--gold)}
+
+  /* ---- Scroll progress ---- */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));
+    box-shadow:0 0 12px rgba(227,193,90,.5)}
+
+  /* ---- Layout shell ---- */
+  .wrap{position:relative;z-index:1;max-width:72rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.4rem)}
+  .read{max-width:var(--maxread);margin-inline:auto}
+
+  /* ---- Eyebrows / mono labels ---- */
+  .mono{font-family:var(--mono);font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:.7ch}
+  .eyebrow::before{content:"";width:1.9rem;height:1px;background:var(--gold-deep);display:inline-block}
+
+  /* ================= HERO ================= */
+  header.hero{position:relative;padding:clamp(2.4rem,7vw,4.5rem) 0 clamp(2.6rem,6vw,4rem)}
+  .hero-top{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ivory-faint);border-bottom:1px solid var(--line-soft);padding-bottom:1.2rem;margin-bottom:clamp(2rem,5vw,3.2rem)}
+  .hero-top b{color:var(--gold);font-weight:600; }
+  .hero-top .dot{width:4px;height:4px;border-radius:50%;background:var(--gold-deep)}
+
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:clamp(1.8rem,4vw,3rem);align-items:end}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.55fr .9fr}}
+
+  h1.title{font-family:var(--serif);font-weight:700;line-height:1.02;letter-spacing:-.015em;
+    font-size:clamp(2.7rem,2rem + 5.3vw,5.1rem)}
+  h1.title .line2{display:block;color:var(--gold);font-style:italic;font-weight:600}
+  .subtitle{margin-top:1.4rem;font-size:clamp(1.15rem,1rem + .6vw,1.4rem);color:var(--ivory-dim);
+    max-width:36rem;line-height:1.5}
+  .lede{margin-top:1.6rem;max-width:38rem;color:var(--ivory)}
+  .lede strong{color:var(--gold-bright);font-weight:700}
+
+  /* Shield signature (SVG) */
+  .shield-wrap{display:flex;justify-content:center}
+  .shield{width:min(78%,240px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+  .shield .stroke{stroke:var(--gold-deep);fill:none;stroke-width:1.4}
+  .shield .stroke-b{stroke:var(--gold);fill:none;stroke-width:1.4}
+  .shield .fillfaint{fill:rgba(227,193,90,.06)}
+  .shield .glow{fill:var(--gold)}
+  @media(prefers-reduced-motion:no-preference){
+    .shield .pulse{animation:pulse 4.5s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  }
+
+  /* meta chips */
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.4rem}
+  .chip{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--ivory-dim);
+    border:1px solid var(--line);border-radius:2rem;padding:.5rem .95rem;background:var(--obsidian-2);
+    display:inline-flex;gap:.6ch;align-items:center}
+  .chip b{color:var(--gold);font-weight:600}
+
+  /* posture banner */
+  .posture{margin-top:clamp(2.4rem,5vw,3.2rem);border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,var(--obsidian-2),var(--obsidian));padding:clamp(1.3rem,3vw,1.8rem) clamp(1.3rem,3vw,2rem);
+    position:relative;overflow:hidden}
+  .posture::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(var(--gold-deep),var(--gold))}
+  .posture .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.6rem}
+  .posture p{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,1rem + .8vw,1.55rem);line-height:1.45;color:var(--ivory)}
+
+  /* ================= SOMMAIRE ================= */
+  section{padding:clamp(3rem,7vw,5rem) 0;position:relative}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);border:0;margin:0 auto;max-width:72rem}
+
+  .sec-head{margin-bottom:clamp(1.8rem,4vw,2.6rem)}
+  .sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,1.3rem + 1.6vw,2.5rem);line-height:1.1;margin-top:.7rem;letter-spacing:-.01em}
+
+  .toc{display:grid;grid-template-columns:1fr;gap:.2rem}
+  .toc a{display:grid;grid-template-columns:auto 1fr auto;gap:1.1rem;align-items:baseline;
+    text-decoration:none;color:var(--ivory);padding:1.05rem .4rem;border-top:1px solid var(--line-soft);
+    transition:padding-left .25s ease,background .25s ease}
+  .toc a:last-child{border-bottom:1px solid var(--line-soft)}
+  .toc a:hover{padding-left:1rem;background:linear-gradient(90deg,rgba(227,193,90,.06),transparent)}
+  .toc .num{font-family:var(--mono);font-size:.9rem;color:var(--gold);font-weight:600;min-width:2ch}
+  .toc .t{font-family:var(--serif);font-size:clamp(1.1rem,1rem + .5vw,1.35rem);font-weight:600}
+  .toc .t small{display:block;font-family:var(--body);font-size:.86rem;color:var(--ivory-faint);font-weight:400;margin-top:.15rem;line-height:1.4}
+  .toc .arrow{font-family:var(--mono);color:var(--ivory-faint);transition:transform .25s ease,color .25s}
+  .toc a:hover .arrow{transform:translateX(4px);color:var(--gold)}
+
+  /* ================= MODULE ================= */
+  .module{scroll-margin-top:2rem}
+  .m-head{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:1.4rem;flex-wrap:wrap}
+  .m-num{font-family:var(--serif);font-size:clamp(2.4rem,2rem + 2vw,3.6rem);font-weight:800;
+    color:transparent;-webkit-text-stroke:1.3px var(--gold-deep);line-height:.9;letter-spacing:-.02em}
+  .m-title{font-family:var(--serif);font-weight:700;font-size:clamp(1.55rem,1.2rem + 1.4vw,2.3rem);line-height:1.08;letter-spacing:-.01em;flex:1;min-width:14rem}
+  .m-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold);border:1px solid var(--line);border-radius:2rem;padding:.35rem .8rem;align-self:center}
+
+  .lead-p{font-size:clamp(1.08rem,1rem + .5vw,1.28rem);color:var(--ivory-dim);max-width:var(--maxread);line-height:1.6;margin-bottom:1.6rem}
+  .body-block{max-width:var(--maxread)}
+  .body-block p{margin:1rem 0}
+  .body-block h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin:2.2rem 0 .7rem;color:var(--gold-bright)}
+  .body-block strong{color:var(--gold-bright);font-weight:700}
+  .body-block ul{list-style:none;margin:1rem 0}
+  .body-block ul li{position:relative;padding-left:1.7rem;margin:.7rem 0}
+  .body-block ul li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;
+    border:1.5px solid var(--gold);transform:rotate(45deg)}
+
+  /* Essentiel callout */
+  .essentiel{border:1px solid var(--line);border-radius:12px;background:var(--obsidian-2);
+    padding:1.3rem 1.5rem;margin:1.6rem 0;max-width:var(--maxread)}
+  .essentiel .k{font-family:var(--mono);font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.6ch;margin-bottom:.6rem}
+  .essentiel p{margin:0;color:var(--ivory)}
+
+  /* Terrain scene card — SIGNATURE */
+  .terrain{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(160deg,var(--obsidian-3),var(--obsidian-2));margin:2rem 0;box-shadow:var(--shadow)}
+  .terrain::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(80% 120% at 100% 0%,rgba(227,193,90,.07),transparent 55%)}
+  .terrain-tag{display:flex;align-items:center;gap:.7ch;font-family:var(--mono);font-size:.7rem;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--obsidian);background:var(--gold);
+    padding:.55rem 1.2rem;font-weight:600}
+  .terrain-tag svg{width:.95rem;height:.95rem}
+  .terrain-in{padding:1.4rem clamp(1.3rem,3vw,1.9rem) 1.6rem}
+  .scene{font-family:var(--serif);font-size:clamp(1.12rem,1rem + .5vw,1.32rem);font-style:italic;
+    line-height:1.5;color:var(--ivory);border-left:2px solid var(--gold-deep);padding-left:1.1rem;margin-bottom:1.3rem}
+  .reflexe{display:grid;gap:.5rem}
+  .reflexe .rk{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .reflexe ol{list-style:none;counter-reset:step;display:grid;gap:.6rem}
+  .reflexe ol li{counter-increment:step;position:relative;padding-left:2.3rem;color:var(--ivory-dim)}
+  .reflexe ol li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;
+    font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--gold);
+    border:1px solid var(--line);border-radius:50%;width:1.6rem;height:1.6rem;display:grid;place-items:center}
+  .reflexe ol li b{color:var(--ivory)}
+
+  /* Do / Dont — le geste juste */
+  .gestes{display:grid;grid-template-columns:1fr;gap:1rem;margin:2rem 0;max-width:var(--maxread)}
+  @media(min-width:640px){.gestes{grid-template-columns:1fr 1fr}}
+  .geste{border:1px solid var(--line-soft);border-radius:12px;padding:1.1rem 1.3rem;background:var(--obsidian-2)}
+  .geste .gk{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+    display:flex;align-items:center;gap:.6ch;margin-bottom:.8rem;font-weight:600}
+  .geste.ok .gk{color:var(--safe)}
+  .geste.no .gk{color:var(--danger)}
+  .geste ul{list-style:none}
+  .geste li{position:relative;padding-left:1.5rem;margin:.55rem 0;font-size:.98rem;color:var(--ivory-dim);line-height:1.5}
+  .geste.ok li::before{content:"✓";position:absolute;left:0;color:var(--safe);font-weight:700}
+  .geste.no li::before{content:"✕";position:absolute;left:0;color:var(--danger);font-weight:700}
+
+  /* Retenir */
+  .retenir{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.2rem;max-width:var(--maxread);
+    display:flex;gap:1rem;align-items:flex-start}
+  .retenir .rk{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);white-space:nowrap;padding-top:.15rem}
+  .retenir p{margin:0;color:var(--ivory);font-family:var(--serif);font-size:1.12rem;font-style:italic;line-height:1.5}
+
+  /* Resources */
+  .res-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+  @media(min-width:680px){.res-grid{grid-template-columns:1fr 1fr}}
+  .res{border:1px solid var(--line);border-radius:12px;background:var(--obsidian-2);padding:1.2rem 1.3rem;
+    transition:transform .25s ease,border-color .25s ease,background .25s ease}
+  .res:hover{transform:translateY(-3px);border-color:var(--gold-deep);background:var(--obsidian-3)}
+  .res .rn{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;color:var(--gold);margin-bottom:.35rem;word-break:break-word}
+  .res .rt{font-family:var(--serif);font-weight:600;font-size:1.12rem;margin-bottom:.4rem}
+  .res p{font-size:.94rem;color:var(--ivory-dim);margin:0;line-height:1.5}
+
+  /* Glossaire */
+  .gloss{max-width:var(--maxread)}
+  .gloss dl{display:grid;gap:0}
+  .gloss dt{font-family:var(--mono);font-weight:600;color:var(--gold-bright);font-size:.92rem;
+    letter-spacing:.03em;padding-top:1.1rem;border-top:1px solid var(--line-soft)}
+  .gloss dd{color:var(--ivory-dim);padding:.35rem 0 1.1rem;font-size:.98rem;line-height:1.55}
+
+  /* Self-check quiz */
+  .quiz{max-width:var(--maxread)}
+  .q{border:1px solid var(--line-soft);border-radius:12px;background:var(--obsidian-2);margin:.9rem 0;overflow:hidden}
+  .q button.qbtn{width:100%;text-align:left;background:none;border:0;color:var(--ivory);cursor:pointer;
+    font-family:var(--body);font-size:1.02rem;line-height:1.5;padding:1.1rem 1.3rem;display:flex;gap:1rem;align-items:flex-start}
+  .q button.qbtn:hover{background:rgba(227,193,90,.05)}
+  .q button.qbtn:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+  .q .qi{font-family:var(--mono);color:var(--gold);font-size:.8rem;font-weight:600;padding-top:.15rem;white-space:nowrap}
+  .q .qtoggle{margin-left:auto;font-family:var(--mono);font-size:.72rem;color:var(--ivory-faint);border:1px solid var(--line);border-radius:2rem;padding:.25rem .7rem;white-space:nowrap}
+  .q .ans{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  @media(prefers-reduced-motion:reduce){.q .ans{transition:none}}
+  .q .ans-in{padding:0 1.3rem 1.2rem 3.4rem;color:var(--ivory-dim);font-size:.96rem;line-height:1.55}
+  .q .verdict{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;display:block;margin-bottom:.5rem}
+  .q .verdict.v-vrai{color:var(--safe)}
+  .q .verdict.v-faux{color:var(--danger)}
+  .q[open-state="1"] .ans{max-height:340px}
+  .q[open-state="1"] .qtoggle{color:var(--gold);border-color:var(--gold-deep)}
+
+  /* Reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:clamp(2.6rem,6vw,4rem) 0 3rem;margin-top:2rem;position:relative;z-index:1}
+  .foot-grid{display:grid;grid-template-columns:1fr;gap:1.6rem}
+  @media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr}}
+  .foot-brand{font-family:var(--serif);font-size:1.5rem;font-weight:700}
+  .foot-brand .dot{color:var(--gold)}
+  .foot-meta{font-family:var(--mono);font-size:.76rem;letter-spacing:.05em;color:var(--ivory-faint);line-height:1.9}
+  .foot-meta b{color:var(--ivory-dim);font-weight:600}
+  .foot-note{font-size:.86rem;color:var(--ivory-faint);max-width:34rem;line-height:1.6;margin-top:1rem}
+
+  /* skip link */
+  .skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--obsidian);
+    padding:.6rem 1rem;font-family:var(--mono);font-size:.8rem;z-index:99;border-radius:0 0 8px 0}
+  .skip:focus{left:0}
+
+  *:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+  /* =================================================================
+     ✦ AJOUT — BASCULE CLAIR / SOMBRE (accessible, WCAG AA/AAA)
+     Aucune règle existante n'a été modifiée : le thème sombre reste
+     défini dans :root ci-dessus. Le thème clair ne fait que redéfinir
+     les variables sous [data-theme="light"], et adapte les rares
+     endroits où un texte foncé était posé sur un aplat doré.
+     ================================================================= */
+
+  :root{color-scheme:dark}
+  [data-theme="light"]{color-scheme:light}
+
+  /* transition douce du fond/texte lors du changement de thème */
+  body{transition:background-color .4s ease,color .4s ease}
+  @media(prefers-reduced-motion:reduce){body{transition:none}}
+
+  /* ---------- Palette CLAIRE (contrastes vérifiés) ---------- */
+  [data-theme="light"]{
+    --obsidian:#EFE9DA;      /* fond parchemin, faible éblouissement */
+    --obsidian-2:#FBF8F1;    /* cartes */
+    --obsidian-3:#FFFFFF;    /* cartes surélevées */
+    --obsidian-4:#FFFFFF;
+    --ivory:#211C13;         /* texte principal  ~14:1 */
+    --ivory-dim:#4A4433;     /* texte secondaire ~8:1  */
+    --ivory-faint:#5F5843;   /* texte tertiaire  ~5.9:1 */
+    --gold:#7E5C0C;          /* accents/labels   ~5:1   */
+    --gold-bright:#7E5C0C;   /* liens/titres/gras ~5:1  */
+    --gold-deep:#A07914;     /* traits & grands chiffres (grand texte) */
+    --line:rgba(126,92,12,.34);
+    --line-soft:rgba(126,92,12,.16);
+    --danger:#A83422;        /* rouge lisible ~5.4:1 */
+    --safe:#2A7040;          /* vert lisible  ~5:1   */
+    --shadow:0 24px 50px -30px rgba(60,45,10,.28);
+  }
+
+  /* atténuer le halo doré du fond en thème clair */
+  [data-theme="light"] body::before{
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(126,92,12,.05), transparent 60%),
+      radial-gradient(90% 60% at 100% 100%, rgba(126,92,12,.03), transparent 55%);
+  }
+
+  /* endroits « texte foncé sur or » : on garde un contraste fort en clair */
+  [data-theme="light"] ::selection{background:#7E5C0C;color:#FBF6EA}
+  [data-theme="light"] .terrain-tag{background:#7E5C0C;color:#FBF6EA}
+  [data-theme="light"] .skip{background:#7E5C0C;color:#FBF6EA}
+
+  /* renfort optionnel pour les personnes demandant plus de contraste */
+  @media (prefers-contrast:more){
+    :root{--line:rgba(227,193,90,.42);--line-soft:rgba(227,193,90,.24);--ivory-faint:#BAB5A9}
+    [data-theme="light"]{--line:rgba(110,80,8,.55);--line-soft:rgba(110,80,8,.32);
+      --ivory-faint:#463F2E;--gold:#6E5008;--gold-bright:#6E5008}
+  }
+
+  /* ---------- Bouton de bascule ---------- */
+  .theme-toggle{
+    position:fixed;top:.85rem;right:.85rem;z-index:70;
+    display:inline-flex;align-items:center;gap:.55ch;
+    min-height:44px;padding:.55rem .95rem;
+    font-family:var(--mono);font-size:.72rem;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);background:var(--obsidian-2);
+    border:1px solid var(--line);border-radius:2rem;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 6px 20px -12px rgba(0,0,0,.6);
+    transition:background .25s ease,border-color .25s ease,color .25s ease,transform .15s ease;
+  }
+  .theme-toggle:hover{border-color:var(--gold-deep);background:var(--obsidian-3)}
+  .theme-toggle:active{transform:translateY(1px)}
+  .theme-toggle svg{width:1.1rem;height:1.1rem;flex:none}
+  .theme-toggle .tt-label{white-space:nowrap}
+  .theme-toggle .i-moon{display:none}
+  [data-theme="light"] .theme-toggle .i-sun{display:none}
+  [data-theme="light"] .theme-toggle .i-moon{display:inline}
+  @media(max-width:520px){
+    .theme-toggle .tt-label{position:absolute;width:1px;height:1px;
+      overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* icône seule, label lu par lecteur d'écran via aria-label */
+    .theme-toggle{padding:.6rem;min-width:44px;justify-content:center}
+  }
+</style>
+<script>
+  /* AJOUT — applique le thème avant le rendu pour éviter tout clignotement */
+  (function(){
+    try{
+      var t=localStorage.getItem('theme');
+      if(!t){ t=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'; }
+      document.documentElement.setAttribute('data-theme',t);
+    }catch(e){
+      document.documentElement.setAttribute('data-theme','dark');
+    }
+  })();
+</script>
+</head>
+
+<body>
+
+<a class="skip" href="#sommaire">Aller au sommaire</a>
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Passer en mode clair">
+  <svg class="i-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.1" y1="5.1" x2="6.8" y2="6.8"/><line x1="17.2" y1="17.2" x2="18.9" y2="18.9"/><line x1="18.9" y1="5.1" x2="17.2" y2="6.8"/><line x1="6.8" y1="17.2" x2="5.1" y2="18.9"/></g></svg>
+  <svg class="i-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a.6.6 0 0 0-.8-.75A9 9 0 1 0 20.75 15.3a.6.6 0 0 0-.75-.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+  <span class="tt-label">Mode clair</span>
+</button>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span>Centre de formation <b>MODE 83</b></span><span class="dot"></span>
+      <span>Titre pro <b>Médiateur Numérique</b></span><span class="dot"></span>
+      <span><b>RNCP 40695</b> · Bloc BC02</span><span class="dot"></span>
+      <span>Édition <script>document.write(new Date().getFullYear())</script></span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Cours · Grands débutants · Session <script>document.write(new Date().getFullYear())</script></span>
+        <h1 class="title" style="margin-top:1rem">Cybersécurité<span class="line2">au quotidien</span></h1>
+        <p class="subtitle">Sécuriser les pratiques numériques des publics <br> et savoir les protéger sans faire à leur place.</p>
+        <p class="lede">Vous n'allez pas devenir « expert en sécurité informatique ». <br> Votre métier est ailleurs : <strong>repérer les risques du quotidien</strong>, transmettre les bons réflexes et <strong>accompagner des personnes vulnérables</strong> face aux arnaques. <br>Ce cours part de zéro et reste collé au terrain que vous connaîtrez : l'EPN, la Maison France Services, la médiathèque etc.</p>
+      </div>
+
+      <div class="shield-wrap" aria-hidden="true">
+        <svg class="shield" viewBox="0 0 200 240" role="img">
+          <path class="fillfaint stroke-b" d="M100 8 L182 40 V118 C182 176 146 214 100 232 C54 214 18 176 18 118 V40 Z"/>
+          <path class="stroke" d="M100 26 L166 52 V116 C166 164 138 196 100 212 C62 196 34 164 34 116 V52 Z"/>
+          <path class="stroke-b" d="M72 118 l20 22 l38 -46"/>
+          <circle class="glow pulse" cx="100" cy="70" r="3.4"/>
+          <circle class="glow pulse" cx="100" cy="70" r="9" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".5"/>
+          <line class="stroke" x1="100" y1="150" x2="100" y2="150"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Bloc <b>BC02</b> — Publics éloignés du numérique</span>
+      <span class="chip">Compétence <b>Sécuriser les pratiques numériques</b></span> 
+      <span class="chip">Public visé <b>tous âges</b></span>
+      <span class="chip">Format <b>théorie + cas terrain + atelier</b></span>
+    </div>
+
+    <div class="posture">
+      <span class="k">Le fil conducteur du cours</span>
+      <p>« Le médiateur ne sécurise pas les gens à leur place. <br> Il leur apprend à se sécuriser, dans le respect du cadre, des limites de la médiation et de la confidentialité. »</p>
+    </div>
+  </div>
+</header>
+
+<hr class="rule">
+
+<!-- ===================== SOMMAIRE ===================== -->
+<section id="sommaire">
+  <div class="wrap read">
+    <div class="sec-head">
+      <span class="eyebrow">Parcours en 7 modules</span>
+      <h2>Sommaire du cours</h2>
+    </div>
+    <nav class="toc" aria-label="Sommaire">
+      <a href="#m0"><span class="num">00</span><span class="t">Votre rôle et vos limites<small>Ce que le médiateur fait, ne fait pas et quand il oriente.</small></span><span class="arrow">→</span></a>
+      <a href="#m1"><span class="num">01</span><span class="t">Comprendre les menaces du quotidien<small>Un panorama simple, sans jargon inutile.</small></span><span class="arrow">→</span></a>
+      <a href="#m2"><span class="num">02</span><span class="t">Mots de passe et authentification<small>La première serrure — celle que tout le monde néglige.</small></span><span class="arrow">→</span></a>
+      <a href="#m3"><span class="num">03</span><span class="t">Reconnaître et déjouer l'hameçonnage<small>Faux Ameli, faux impôts, faux colis, faux conseiller bancaire.</small></span><span class="arrow">→</span></a>
+      <a href="#m4"><span class="num">04</span><span class="t">Protéger les données personnelles<small>Vie privée, traces, RGPD et l'ordinateur partagé de l'EPN.</small></span><span class="arrow">→</span></a>
+      <a href="#m5"><span class="num">05</span><span class="t">Sécuriser les appareils et connexions<small>Mises à jour, sauvegardes, Wi-Fi public, verrouillage.</small></span><span class="arrow">→</span></a>
+      <a href="#m6"><span class="num">06</span><span class="t">Accompagner une personne victime<small>Réagir vite, orienter juste, ne pas rester seul.</small></span><span class="arrow">→</span></a>
+      <a href="#m7"><span class="num">07</span><span class="t">Concevoir et animer un atelier<small>De la fiche séance à l'animation, pour tous les âges.</small></span><span class="arrow">→</span></a>
+    </nav>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== MODULE 00 ===================== -->
+<section id="m0" class="module">
+  <div class="wrap">
+    <div class="read reveal">
+      <div class="m-head">
+        <span class="m-num">00</span>
+        <h2 class="m-title">Votre rôle et vos limites</h2>
+        <span class="m-tag">Posture</span>
+      </div>
+      <p class="lead-p">Avant tout outil ou toute astuce : comprenez ce que <br> « faire de la cybersécurité » veut dire quand on est médiateur numérique. <br> Ce n'est pas réparer des ordinateurs ni traquer des pirates. <br> C'est de la <strong>prévention</strong> et de <strong>l'accompagnement humain</strong>.</p>
+    </div>
+
+    <div class="read body-block reveal">
+      <h3>Ce que vous faites</h3>
+      <ul>
+        <li>Vous <strong>sensibilisez</strong> : <br> Vous expliquez les risques avec des mots simples, adaptés à la personne en face.</li>
+        <li>Vous <strong>montrez les bons gestes</strong> : <br> Créer un mot de passe solide, repérer un message piégé, vérifier une adresse.</li>
+        <li>Vous <strong>rendez autonome</strong> : <br> L'objectif est que la personne sache faire seule la prochaine fois.</li>
+        <li>Vous <strong>orientez</strong> vers le bon service quand la demande dépasse votre mission.</li>
+      </ul>
+
+      <h3>Ce que vous ne faites pas</h3>
+      <ul>
+        <li>Vous ne vous <strong>connectez pas à la place</strong> de la personne avec vos propres identifiants et vous ne notez pas ses mots de passe quelque part.</li>
+        <li>Vous ne <strong>gérez pas ses comptes bancaires</strong> ni ne réalisez de démarches sensibles seul « pour aller plus vite ».</li>
+        <li>Vous ne <strong>conservez pas</strong> les données personnelles des usagers au-delà du strict nécessaire.</li>
+        <li>Vous ne <strong>jugez pas</strong> : <br> Une personne qui s'est fait arnaquer a besoin d'aide, pas de reproches.</li>
+      </ul>
+    </div>
+
+    <div class="read">
+      <div class="essentiel reveal">
+        <span class="k">◆ L'essentiel</span>
+        <p>La cybersécurité du médiateur tient en une phrase : <br> <strong>Protéger la personne, sa vie privée et son autonomie</strong>. <br> Dès qu'une situation touche à l'argent, à une plainte ou à un danger, <br> vous accompagnez <em>vers</em> un service compétent <br> — vous n'êtes pas seul et vous ne devez pas l'être.</p>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding:0">
+    <div class="read terrain reveal">
+      <div class="terrain-tag">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Sur le terrain · Maison France Services
+      </div>
+      <div class="terrain-in">
+        <p class="scene">Une dame de 74 ans vous tend un papier avec ses codes de la banque écrits dessus : <br> « Vous pouvez faire mon virement à ma place ? Je n'y comprends rien à ce site. »</p>
+        <div class="reflexe">
+          <span class="rk">Le réflexe médiateur</span>
+          <ol>
+            <li><b>Ne prenez pas les codes.</b> <br> Manipuler seul un compte bancaire d'usager sort du cadre de la médiation.</li>
+            <li><b>Rassurez et reposez le cadre :</b> <br> « Je ne peux pas le faire à votre place, mais je vais vous montrer, écran à côté du vôtre. »</li>
+            <li><b>Accompagnez pas à pas</b> pour qu'elle clique elle-même <br> — la prochaine fois, elle saura.</li>
+            <li>Si elle ne peut vraiment pas, <b>orientez</b> vers un aidant de confiance <br> ou le service social, pas vers vous.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="wrap" style="padding:0"><div class="read retenir reveal">
+      <span class="rk">À retenir</span>
+      <p>Faire <em>avec</em>, jamais <em>à la place</em>. <br> C'est plus lent, mais c'est tout l'attendu du métier.</p>
+    </div></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== MODULE 01 ===================== -->
+<section id="m1" class="module">
+  <div class="wrap">
+    <div class="read reveal">
+      <div class="m-head">
+        <span class="m-num">01</span>
+        <h2 class="m-title">Comprendre les menaces du quotidien</h2>
+        <span class="m-tag">Panorama</span>
+      </div>
+      <p class="lead-p">Pas besoin de tout connaître. <br> Les publics que vous accompagnerez rencontrent presque toujours <br> les <strong>mêmes cinq familles de risques</strong>. <br> Sachez les nommer simplement — c'est déjà la moitié de la prévention.</p>
+    </div>
+
+    <div class="read body-block reveal">
+      <ul>
+        <li><strong>L'hameçonnage (phishing)</strong> <br> — un faux message (mail, SMS) imite un organisme connu pour voler des identifiants ou de l'argent. <em>La menace n°1 des usagers.</em></li>
+        <li><strong>Les arnaques et fraudes</strong> <br> — faux support technique, faux gain, faux conseiller bancaire, chantage. <br> On joue sur la peur ou l'urgence.</li>
+        <li><strong>Les logiciels malveillants (virus, rançongiciels)</strong> <br> — un programme nuisible s'installe via une pièce jointe ou un site douteux.</li>
+        <li><strong>Le vol et la fuite de données</strong> <br> — des mots de passe ou infos personnelles se retrouvent dans la nature après le piratage d'un site.</li>
+        <li><strong>L'usurpation d'identité</strong> <br> — quelqu'un se fait passer pour la personne (compte piraté, faux profil) <br> pour tromper son entourage.</li>
+      </ul>
+
+      <h3>Le point commun de toutes ces menaces</h3>
+      <p>Elles ne visent presque jamais la machine en premier : elles visent <strong>l'humain</strong>. <br> Elles créent de l'urgence (« votre compte va être bloqué »), <br> de la peur (« vous avez une amende ») ou de l'appât (« vous avez gagné »). <br> Apprendre à <strong>ralentir et vérifier</strong> désamorce l'immense majorité des attaques.</p>
+    </div>
+
+    <div class="read">
+      <div class="essentiel reveal">
+        <span class="k">◆ L'essentiel</span>
+        <p>Une attaque qui réussit s'appuie sur une émotion : <strong>urgence, peur ou appât</strong>. <br> Le premier bouclier n'est pas technique, c'est un réflexe : <br> <strong>« Je m'arrête, je respire, je vérifie »</strong>.</p>
+      </div>
+    </div>
+
+    <div class="read">
+      <div class="essentiel reveal">
+        <span class="k">◆ Exercice pour s'entraîner</span>
+        <p><a href="doc/Liste-des-attaques-web.pdf" target="_blank">Cliquez sur ce lien pour découvrir l'exercice :</a></p>
+        <p>Vous y trouverez une liste de 20 attaques web. <br> Pour chacune, notez le type de menace (hameçonnage, arnaque, virus, fuite de données, usurpation). </p>
+        <p>Cet exercice vous permettra de reconnaître les signes avant-coureurs des attaques et de développer la vigilance de vos publics face aux menaces numériques.</p>
+        <p>Il peut se faire en groupe ou en autonomie. 😊</p>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding:0"><div class="read terrain reveal">
+      <div class="terrain-tag">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Sur le terrain · EPN
+      </div>
+      <div class="terrain-in">
+        <p class="scene">Un jeune vous montre son téléphone, paniqué : <br> « J'ai reçu un SMS, il faut payer 2,90 € pour que mon colis soit livré, sinon il repart. C'est marqué que c'est urgent ! »</p>
+        <div class="reflexe">
+          <span class="rk">Le réflexe médiateur</span>
+          <ol>
+            <li><b>Nommez l'émotion :</b> <br> « Tu vois, on te met la pression avec l'urgence. C'est le signe classique d'une arnaque. »</li>
+            <li><b>Vérifiez ensemble</b> : <br> « Attendez-vous vraiment un colis ? Le lien pointe-t-il vers le vrai site du transporteur ? »</li>
+            <li>Montrez le <b>bon réflexe</b> : <br> « Ne jamais payer via un lien reçu par SMS, aller sur le site officiel par soi-même. »</li>
+            <li>Proposez de <b>signaler</b> le SMS au 33700 : il devient acteur de sa sécurité.</li>
+          </ol>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="wrap" style="padding:0"><div class="read retenir reveal">
+      <span class="rk">À retenir</span>
+      <p>Cinq familles, un même levier : l'émotion. Ralentir, c'est déjà se protéger.</p>
+    </div></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== MODULE 02 ===================== -->
+<section id="m2" class="module">
+  <div class="wrap">
+    <div class="read reveal">
+      <div class="m-head">
+        <span class="m-num">02</span>
+        <h2 class="m-title">Mots de passe et authentification</h2>
+        <span class="m-tag">Fondamentaux</span>
+      </div>
+      <p class="lead-p">C'est le geste le plus utile que vous transmettrez et le plus mal fait par le grand public. <br> Un bon mot de passe, la double authentification, un gestionnaire : <br> Trois idées simples qui protègent l'essentiel.</p>
+    </div>
+
+    <div class="read body-block reveal">
+      <h3>Un mot de passe solide, expliqué simplement</h3>
+      <p>Oubliez « <span class="mono" style="color:var(--danger);text-transform:none">P@ssw0rd</span> ». Ce qui compte, c'est la <strong>longueur</strong>. <br> La meilleure méthode à enseigner : la <strong>phrase de passe</strong> — plusieurs mots sans lien, faciles à retenir, impossibles à deviner. <br> Par exemple 4 mots au hasard forment un mot de passe long et mémorisable.</p>
+      <ul>
+        <li><strong>Long</strong> avant tout : visez au moins 12 caractères, idéalement une phrase.</li>
+        <li><strong>Unique</strong> pour chaque compte important : si un site est piraté, les autres restent protégés.</li>
+        <li><strong>Jamais partagé, jamais réutilisé</strong>, jamais noté sur un post-it collé à l'écran.</li>
+      </ul>
+
+      <a href="https://pythonman83.github.io/double-authentification/" target="_blank"><h3>La double authentification (2FA)</h3></a>
+      <p>C'est une <strong>deuxième serrure</strong> : après le mot de passe, un code reçu par SMS ou via une application confirme que c'est bien vous. <br> Même si un pirate a le mot de passe, il est bloqué. <br> À activer en priorité sur la <strong>boîte mail</strong> (qui commande tous les autres comptes) et les comptes bancaires.</p>
+
+      <a href="https://pythonman83.github.io/gestionnaire-mots-de-passe/" target="_blank"><h3>Le gestionnaire de mots de passe</h3></a>
+      <p>Un coffre-fort numérique qui retient tous les mots de passe à la place de la personne. <br> Elle ne mémorise plus qu'un seul mot de passe maître. <br> C'est l'outil qui rend réaliste la règle « un mot de passe différent partout ».</p>
+    </div>
+
+    <div class="read gestes reveal">
+      <div class="geste ok">
+        <span class="gk">✓ Le geste juste</span>
+        <ul>
+          <li>Enseigner la phrase de passe : <br> « 4 mots + un chiffre ».</li>
+          <li>Activer la double authentification sur la boîte mail d'abord.</li>
+          <li>Montrer un gestionnaire de mots de passe reconnu.</li>
+          <li>Vérifier si un email a fuité (voir ressources).</li>
+        </ul>
+      </div>
+      <div class="geste no">
+        <span class="gk">✕ À éviter</span>
+        <ul>
+          <li>Créer ou saisir un mot de passe usager avec vos doigts.</li>
+          <li>Conseiller le même mot de passe « pour ne pas oublier ».</li>
+          <li>Laisser un mot de passe visible sur un cahier de l'EPN.</li>
+          <li>Dévaloriser (« c'était évident ») une personne qui s'est trompée.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding:0"><div class="read terrain reveal">
+      <div class="terrain-tag">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Sur le terrain · Médiathèque
+      </div>
+      <div class="terrain-in">
+        <p class="scene">« Je n'arrive plus à me connecter à ma boîte mail, ça me demande un code que je n'ai pas. Et de toute façon j'ai le même mot de passe pour tout, c'est plus simple. »</p>
+        <div class="reflexe">
+          <span class="rk">Le réflexe médiateur</span>
+          <ol>
+            <li><b>Rassurez :</b> le code demandé, c'est la double authentification — une protection, pas un bug.</li>
+            <li>Aidez à <b>retrouver le code</b> (SMS, appli) sans jamais taper à sa place.</li>
+            <li>Abordez le mot de passe unique <b>sans culpabiliser</b> : <br> « On va sécuriser au moins votre mail, c'est le plus important. »</li>
+            <li>Proposez un <b>atelier</b> gestionnaire de mots de passe pour aller plus loin, à son rythme.</li>
+          </ol>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="wrap" style="padding:0"><div class="read retenir reveal">
+      <span class="rk">À retenir</span>
+      <p>Longueur, unicité, double serrure. <br> Protégez la boîte mail en priorité : elle ouvre tout le reste.</p>
+    </div></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== MODULE 03 ===================== -->
+<section id="m3" class="module">
+  <div class="wrap">
+    <div class="read reveal">
+      <div class="m-head">
+        <span class="m-num">03</span>
+        <h2 class="m-title">Reconnaître et déjouer l'hameçonnage</h2>
+        <span class="m-tag">Cas majeurs</span>
+      </div>
+      <p class="lead-p">C'est <strong>la</strong> situation que vous rencontrerez le plus. <br> Faux message de l'Assurance Maladie, des impôts, de la CAF, d'un transporteur, d'une banque… <br> Les publics fragiles sont les premières cibles. <br> Votre mission : leur donner une grille de lecture.</p>
+    </div>
+
+    <div class="read body-block reveal">
+      <h3>Les 5 signaux d'alerte à enseigner</h3>
+      <ul>
+        <li><strong>L'urgence ou la menace</strong> — « sous 48 h », « votre compte sera suspendu », <br> « dernier rappel ».</li>
+        <li><strong>La demande d'informations sensibles</strong> — un vrai organisme ne demande jamais vos codes, votre mot de passe ou votre numéro complet de carte par mail ou SMS.</li>
+        <li><strong>L'adresse qui cloche</strong> — on survole le lien, on regarde le vrai nom de domaine. <br> Les sites officiels de l'État finissent par <span class="mono" style="text-transform:none;color:var(--gold)">.gouv.fr</span>.</li>
+        <li><strong>Les fautes et le ton bizarre</strong> — formulation étrange, logo flou, « Cher client » sans nom.</li>
+        <li><strong>Une histoire trop belle ou trop grave</strong> — remboursement inattendu, gain, amende surprise.</li>
+      </ul>
+
+      <h3>La règle d'or à répéter à chaque personne</h3>
+      <p>« <strong>En cas de doute, on ne clique pas.</strong> <br> On va sur le site officiel <em>par soi-même</em> — en tapant l'adresse ou via <span class="mono" style="text-transform:none">FranceConnect</span> — et on vérifie là-bas. » <br> Cette seule habitude protège contre presque tout l'hameçonnage.</p>
+    </div>
+
+    <div class="read">
+      <div class="essentiel reveal">
+        <span class="k">◆ L'essentiel</span>
+        <p>Le vrai danger n'est pas de recevoir le message, c'est de <strong>cliquer et saisir ses informations</strong>. <br> Recevoir un faux mail n'a aucune conséquence tant qu'on ne réagit pas. <br> Apprenez à vos publics à <strong>ne pas réagir dans l'émotion</strong>.</p>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding:0"><div class="read terrain reveal">
+      <div class="terrain-tag">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Sur le terrain · France Services
+      </div>
+      <div class="terrain-in">
+        <p class="scene">« Regardez, l'Assurance Maladie me doit 213 € de remboursement, il faut juste que je remette mon RIB et ma carte bancaire sur ce lien. C'est bien Ameli, il y a le logo. »</p>
+        <div class="reflexe">
+          <span class="rk">Le réflexe médiateur</span>
+          <ol>
+            <li><b>Repérez ensemble les signaux :</b> <br> Un remboursement qui demande une <b>carte bancaire</b> = jamais légitime.</li>
+            <li>Regardez l'<b>adresse du lien</b> : <br> Ce n'est pas le vrai <span class="mono" style="text-transform:none">ameli.fr</span>.</li>
+            <li><b>Ne cliquez pas.</b> Connectez-vous au vrai compte Ameli par vous-mêmes pour vérifier : il n'y a pas de remboursement.</li>
+            <li>Faites-en une <b>leçon transférable :</b> « La prochaine fois, ce réflexe marchera pour la CAF, les impôts, tout. »</li>
+          </ol>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="wrap" style="padding:0"><div class="read retenir reveal">
+      <span class="rk">À retenir</span>
+      <p>En cas de doute, on ne clique pas : on ouvre le site officiel soi-même. <br> Un remboursement ne demande jamais de carte bancaire.</p>
+    </div></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== MODULE 04 ===================== -->
+<section id="m4" class="module">
+  <div class="wrap">
+    <div class="read reveal">
+      <div class="m-head">
+        <span class="m-num">04</span>
+        <h2 class="m-title">Protéger les données personnelles</h2>
+        <span class="m-tag">Vie privée · RGPD</span>
+      </div>
+      <p class="lead-p">Vos publics laissent des traces partout, souvent sans le savoir. <br> Et vous travaillez sur des <strong>postes partagés</strong> où les données d'un usager peuvent rester accessibles au suivant. <br> Deux enjeux : protéger leur vie privée, et sécuriser le poste de l'EPN.</p>
+    </div>
+
+    <div class="read body-block reveal">
+      <h3>Les notions simples à transmettre</h3>
+      <ul>
+        <li><strong>Une donnée personnelle</strong>, c'est tout ce qui identifie une personne : nom, adresse, numéro de sécurité sociale, photo, mais aussi son historique de navigation.</li>
+        <li><strong>Le RGPD</strong> donne des droits à chacun : savoir ce qu'un site détient sur soi, le corriger, le faire supprimer. La <span class="mono" style="text-transform:none"><a href="https://www.cnil.fr/fr" target="_blank">CNIL</a></span> est le service à connaître pour ces droits.</li>
+        <li><strong>Les traces</strong> : historique, cookies, comptes restés ouverts. <br> Sur un poste partagé, ce sont des fuites potentielles.</li>
+        <li><strong>La sobriété</strong> : ne donner qu'un site officiel ce qui est strictement demandé, refuser les cookies non essentiels.</li>
+      </ul>
+
+      <h3>Le réflexe « poste partagé » de l'EPN</h3>
+      <p>C'est votre responsabilité de médiateur. Après chaque usager :</p>
+      <ul>
+        <li><strong>Déconnecter</strong> tous les comptes (surtout la boîte mail et FranceConnect), ne pas se contenter de fermer la fenêtre.</li>
+        <li><strong>Refuser</strong> systématiquement l'enregistrement des mots de passe par le navigateur.</li>
+        <li><strong>Utiliser la navigation privée</strong> pour les démarches sensibles et vider l'historique.</li>
+        <li><strong>Ne conserver aucun document</strong> personnel de l'usager sur le poste.</li>
+      </ul>
+    </div>
+
+    <div class="read">
+      <div class="essentiel reveal">
+        <span class="k">◆ L'essentiel</span>
+        <p>Sur un ordinateur partagé, « fermer l'onglet » ne suffit pas : le compte reste ouvert. <br> Le vrai geste, c'est <strong>se déconnecter</strong>. <br> Faites-en un rituel de fin d'accompagnement, à chaque fois.</p>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding:0"><div class="read terrain reveal">
+      <div class="terrain-tag">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Sur le terrain · EPN
+      </div>
+      <div class="terrain-in">
+        <p class="scene">Un usager s'installe au poste 3, ouvre le navigateur… et tombe sur la boîte mail de la personne précédente, restée connectée. Il peut lire ses messages.</p>
+        <div class="reflexe">
+          <span class="rk">Le réflexe médiateur</span>
+          <ol>
+            <li><b>Déconnectez immédiatement</b> le compte oublié, sans fouiller dans les messages.</li>
+            <li>Si possible, <b>prévenez</b> la personne concernée qu'elle était restée connectée.</li>
+            <li>Instaurez une <b>règle affichée</b> : « Toujours se déconnecter avant de partir. »</li>
+            <li>Intégrez la <b>déconnexion</b> à votre routine de fin de chaque accompagnement.</li>
+          </ol>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="wrap" style="padding:0"><div class="read retenir reveal">
+      <span class="rk">À retenir</span>
+      <p>Fermer ≠ déconnecter. <br> Sur un poste partagé, la déconnexion est un geste de sécurité, pas une option.</p>
+    </div></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== MODULE 05 ===================== -->
+<section id="m5" class="module">
+  <div class="wrap">
+    <div class="read reveal">
+      <div class="m-head">
+        <span class="m-num">05</span>
+        <h2 class="m-title">Sécuriser les appareils et les connexions</h2>
+        <span class="m-tag">Hygiène numérique</span>
+      </div>
+      <p class="lead-p">Quelques habitudes suffisent à éviter la grande majorité des ennuis techniques. <br> Rien de compliqué : ce sont des gestes d'entretien, comme fermer sa porte à clé.</p>
+    </div>
+
+    <div class="read body-block reveal">
+      <ul>
+        <li><strong>Les mises à jour</strong> — elles bouchent les failles de sécurité. <br> « Installer les mises à jour, c'est réparer les serrures avant qu'un voleur ne trouve le trou. » À faire dès qu'elles sont proposées.</li>
+        <li><strong>Les sauvegardes</strong> — copier ses photos et documents importants ailleurs <br> (clé, disque, cloud) protège contre la perte, le vol et les rançongiciels.</li>
+        <li><strong>Le verrouillage</strong> — un code ou une empreinte sur le téléphone et l'ordinateur. <br> Un appareil perdu non verrouillé, c'est toute une vie numérique exposée.</li>
+        <li><strong>Le Wi-Fi public</strong> — pratique mais non sûr : on évite les démarches bancaires et sensibles sur un réseau ouvert (gare, café). On préfère sa connexion mobile.</li>
+        <li><strong>Ne rien installer au hasard</strong> — applications et logiciels uniquement depuis les magasins et sites officiels.</li>
+      </ul>
+
+      <h3>Et l'antivirus ?</h3>
+      <p>Sur les ordinateurs récents, une protection est souvent déjà intégrée et suffisante si elle est <strong>à jour</strong>. <br> Le meilleur antivirus reste le comportement : ne pas cliquer n'importe où, ne pas installer n'importe quoi. <br> Méfiez-vous des faux messages « votre ordinateur est infecté » : ce sont eux, l'arnaque.</p>
+    </div>
+
+    <div class="read gestes reveal">
+      <div class="geste ok">
+        <span class="gk">✓ Le geste juste</span>
+        <ul>
+          <li>Faire les mises à jour proposées, sans les repousser sans fin.</li>
+          <li>Mettre un code de verrouillage sur le téléphone.</li>
+          <li>Sauvegarder les photos importantes à deux endroits.</li>
+          <li>Utiliser sa 4G/5G pour les démarches bancaires en déplacement.</li>
+        </ul>
+      </div>
+      <div class="geste no">
+        <span class="gk">✕ À éviter</span>
+        <ul>
+          <li>Cliquer sur une pop-up « nettoyez votre PC maintenant ».</li>
+          <li>Installer un logiciel trouvé via un lien inconnu.</li>
+          <li>Faire un virement sur le Wi-Fi ouvert d'un centre commercial.</li>
+          <li>Laisser un téléphone sans code « parce que c'est plus rapide ».</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding:0"><div class="read terrain reveal">
+      <div class="terrain-tag">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Sur le terrain · Atelier seniors
+      </div>
+      <div class="terrain-in">
+        <p class="scene">« Mon écran a affiché en gros rouge que mon ordinateur a 3 virus et qu'il faut appeler ce numéro d'assistance tout de suite. J'ai failli appeler. »</p>
+        <div class="reflexe">
+          <span class="rk">Le réflexe médiateur</span>
+          <ol>
+            <li><b>Félicitez le doute :</b> « Vous avez très bien fait de ne pas appeler. »</li>
+            <li>Expliquez : c'est une <b>fausse alerte</b>, l'arnaque au faux support technique. Aucun vrai message ne demande d'appeler un numéro.</li>
+            <li>Montrez comment <b>fermer</b> la fenêtre sans cliquer dedans <br> (fermer le navigateur, ou éteindre/rallumer).</li>
+            <li>Rappelez la règle : <b>on ne rappelle jamais</b> un numéro affiché par une pop-up.</li>
+          </ol>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="wrap" style="padding:0"><div class="read retenir reveal">
+      <span class="rk">À retenir</span>
+      <p>Mises à jour, sauvegardes, verrouillage : l'entretien de base. <br> Une alerte qui vous dit d'appeler un numéro <em>est</em> l'arnaque.</p>
+    </div></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== MODULE 06 ===================== -->
+<section id="m6" class="module">
+  <div class="wrap">
+    <div class="read reveal">
+      <div class="m-head">
+        <span class="m-num">06</span>
+        <h2 class="m-title">Accompagner une personne victime</h2>
+        <span class="m-tag">Réagir · Orienter</span>
+      </div>
+      <p class="lead-p">Malgré la prévention, cela arrivera : quelqu'un s'est fait pirater, voler de l'argent, ou usurper son identité. <br> Votre rôle n'est pas de tout régler, mais de <strong>calmer, guider les premiers gestes et orienter</strong> vers les bons services.</p>
+    </div>
+
+    <div class="read body-block reveal">
+      <h3>Les premiers gestes d'urgence à connaître</h3>
+      <ul>
+        <li><strong>Compte piraté</strong> — changer le mot de passe depuis un autre appareil sûr, activer la double authentification, prévenir ses contacts.</li>
+        <li><strong>Fraude bancaire</strong> — faire <strong>opposition</strong> auprès de la banque immédiatement, conserver toutes les preuves (messages, captures).</li>
+        <li><strong>Ne rien supprimer</strong> — les messages et traces serviront de preuves pour un signalement ou une plainte.</li>
+        <li><strong>Déposer plainte</strong> si nécessaire — c'est un droit, notamment en cas de fraude ou d'usurpation d'identité.</li>
+      </ul>
+
+      <h3>Où orienter — les services officiels</h3>
+      <p>Vous n'êtes pas seul, et la personne non plus. Retenez ces points d'entrée (détaillés dans les ressources) : <span class="mono" style="text-transform:none"><a href="https://www.cybermalveillance.gouv.fr/" target="_blank">Cybermalveillance.gouv.fr</a></span> et <span class="mono" style="text-transform:none"><a href="https://www.17cyber.gouv.fr/" target="_blank">17Cyber</a></span> pour être assisté et orienté, le <strong>3018</strong> pour le cyberharcèlement des jeunes, <span class="mono" style="text-transform:none"><a href="https://internet-signalement.gouv.fr/" target="_blank">PHAROS</a></span> pour signaler des contenus illicites et la <strong>banque</strong> pour tout ce qui touche à l'argent.</p>
+
+      <h3>La limite à ne pas franchir</h3>
+      <p>Dès qu'il y a préjudice financier, danger, situation de détresse ou de violence, la situation <strong>dépasse la médiation numérique</strong>. <br> Vous orientez vers les acteurs sociaux, la banque ou les forces de l'ordre. <br> Accompagner, ce n'est pas porter seul.</p>
+    </div>
+
+    <div class="wrap" style="padding:0"><div class="read terrain reveal">
+      <div class="terrain-tag">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Sur le terrain · Accueil
+      </div>
+      <div class="terrain-in">
+        <p class="scene">Un monsieur arrive bouleversé : il a donné son code de carte à un <br> « conseiller bancaire » au téléphone hier soir. <br> Ce matin, 800 € ont disparu de son compte.</p>
+        <div class="reflexe">
+          <span class="rk">Le réflexe médiateur</span>
+          <ol>
+            <li><b>Accueillez sans juger.</b> La honte empêche d'agir : votre calme débloque la situation.</li>
+            <li><b>Priorité absolue :</b> l'aider à contacter sa banque <b>maintenant</b> pour faire opposition.</li>
+            <li>Aidez-le à <b>conserver les preuves</b> (numéro, SMS, historique) sans rien effacer.</li>
+            <li><b>Orientez</b> vers Cybermalveillance.gouv.fr / 17Cyber et vers le dépôt de plainte. Vous l'accompagnez vers l'aide, vous ne la remplacez pas.</li>
+          </ol>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="wrap" style="padding:0"><div class="read retenir reveal">
+      <span class="rk">À retenir</span>
+      <p>Calmer, ne rien supprimer, faire opposition si de l'argent est en jeu, orienter vers le bon service. Vous êtes un relais, pas le dernier rempart.</p>
+    </div></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== MODULE 07 ===================== -->
+<section id="m7" class="module">
+  <div class="wrap">
+    <div class="read reveal">
+      <div class="m-head">
+        <span class="m-num">07</span>
+        <h2 class="m-title">Concevoir et animer un atelier</h2>
+        <span class="m-tag">Cœur du métier · Épreuve</span>
+      </div>
+      <p class="lead-p">C'est ici que tout se rejoint. <br> Le référentiel attend du médiateur qu'il <strong>conçoive et anime des activités de sensibilisation et de prévention des risques numériques, pour des publics de tous les âges</strong>. Et c'est exactement ce que vous présenterez en fiche séance le jour de l'examen.</p>
+    </div>
+
+    <div class="read body-block reveal">
+      <h3>Méthode en 5 temps pour bâtir un atelier</h3>
+      <ul>
+        <li><strong>1. Partir du public</strong> — seniors, jeunes, personnes en insertion : leurs risques et leur vocabulaire ne sont pas les mêmes. On adapte tout à eux.</li>
+        <li><strong>2. Fixer un objectif unique et concret</strong> — « À la fin, chacun sait reconnaître un SMS d'arnaque. » Un seul, mesurable.</li>
+        <li><strong>3. Choisir des cas réels</strong> — les scènes de ce cours (faux colis, faux Ameli, faux support) parlent bien plus qu'une théorie.</li>
+        <li><strong>4. Faire pratiquer</strong> — la personne agit, manipule, se trompe sans risque. On apprend en faisant, pas en écoutant.</li>
+        <li><strong>5. Évaluer et clôturer</strong> — un petit quiz, un mémo à emporter, et le rappel des ressources pour continuer seul.</li>
+      </ul>
+
+      <h3>Les règles d'accessibilité, non négociables</h3>
+      <p>Le référentiel insiste sur l'accessibilité : <strong>langage simple</strong>, sans jargon ; <strong>rythme adapté</strong> ; supports lisibles (gros caractères, contrastes) ; prise en compte des <strong>situations de handicap</strong>. Un atelier réussi, c'est un atelier où personne n'est laissé de côté.</p>
+
+      <h3>Le lien direct avec votre certification</h3>
+      <p>Pour le titre, vous élaborez des <strong>fiches séance</strong>, un <strong>dossier</strong> et un <strong>diaporama</strong>, puis vous <strong>animez une séance</strong> devant le jury. Un atelier de prévention cyber, bien conçu et centré sur des cas concrets, est un excellent sujet : il coche l'objectif « sécuriser les pratiques numériques des publics » du bloc BC02.</p>
+    </div>
+
+    <div class="read">
+      <div class="essentiel reveal">
+        <span class="k">◆ L'essentiel</span>
+        <p>Un bon atelier cyber ne transmet pas des connaissances, il installe des <strong>réflexes</strong>. Un objectif clair, des cas vrais, de la pratique, un mémo à emporter. <br> C'est votre savoir-faire de médiateur — la cybersécurité n'en est que le sujet.</p>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding:0"><div class="read retenir reveal">
+      <span class="rk">À retenir</span>
+      <p>Public → objectif unique → cas réels → pratique → mémo. Accessible à tous, toujours.</p>
+    </div></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== AUTO-ÉVALUATION ===================== -->
+<section id="quiz">
+  <div class="wrap read">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Vérifiez vos réflexes</span>
+      <h2>Vrai ou faux — testez-vous</h2>
+    </div>
+    <p class="lead-p reveal">Six affirmations que vos publics vous diront. Réfléchissez, puis dévoilez la réponse. Ce sont exactement les situations à savoir désamorcer.</p>
+
+    <div class="quiz reveal">
+      <div class="q" open-state="0">
+        <button class="qbtn" aria-expanded="false"><span class="qi">Q1</span><span>« Un vrai mail de ma banque peut me demander mon mot de passe pour vérifier mon identité. »</span><span class="qtoggle">Réponse</span></button>
+        <div class="ans"><div class="ans-in"><span class="verdict v-faux">Faux</span>Aucun organisme sérieux ne demande jamais un mot de passe complet, un code de carte ou un code de sécurité par mail, SMS ou téléphone. Toute demande de ce type est une arnaque.</div></div>
+      </div>
+      <div class="q" open-state="0">
+        <button class="qbtn" aria-expanded="false"><span class="qi">Q2</span><span>« Utiliser le même mot de passe partout, c'est risqué même si personne ne le connaît. »</span><span class="qtoggle">Réponse</span></button>
+        <div class="ans"><div class="ans-in"><span class="verdict v-vrai">Vrai</span>Si un seul site est piraté, le mot de passe fuite et devient la clé de tous les autres comptes. Un mot de passe différent par compte important limite les dégâts à un seul service.</div></div>
+      </div>
+      <div class="q" open-state="0">
+        <button class="qbtn" aria-expanded="false"><span class="qi">Q3</span><span>« Sur l'ordinateur de l'EPN, fermer la fenêtre du navigateur suffit à me déconnecter. »</span><span class="qtoggle">Réponse</span></button>
+        <div class="ans"><div class="ans-in"><span class="verdict v-faux">Faux</span>Fermer l'onglet ou la fenêtre laisse souvent le compte ouvert. Il faut se déconnecter explicitement, surtout pour la boîte mail et FranceConnect. C'est un réflexe de fin d'accompagnement.</div></div>
+      </div>
+      <div class="q" open-state="0">
+        <button class="qbtn" aria-expanded="false"><span class="qi">Q4</span><span>« Recevoir un SMS d'hameçonnage, c'est déjà dangereux en soi. »</span><span class="qtoggle">Réponse</span></button>
+        <div class="ans"><div class="ans-in"><span class="verdict v-faux">Faux</span>Recevoir le message n'a aucune conséquence. Le danger apparaît seulement si on clique et si on saisit ses informations. D'où l'importance d'apprendre à ne pas réagir dans l'urgence.</div></div>
+      </div>
+      <div class="q" open-state="0">
+        <button class="qbtn" aria-expanded="false"><span class="qi">Q5</span><span>« Comme médiateur, je peux me connecter au compte bancaire de l'usager pour lui faire gagner du temps. »</span><span class="qtoggle">Réponse</span></button>
+        <div class="ans"><div class="ans-in"><span class="verdict v-faux">Faux</span>Cela sort du cadre et des limites de la médiation. On accompagne la personne pour qu'elle agisse elle-même, ou on l'oriente vers un aidant de confiance ou le service social. Jamais à sa place.</div></div>
+      </div>
+      <div class="q" open-state="0">
+        <button class="qbtn" aria-expanded="false"><span class="qi">Q6</span><span>« Une pop-up rouge qui affiche un numéro d'assistance à appeler, c'est le signe qu'il faut appeler vite. »</span><span class="qtoggle">Réponse</span></button>
+        <div class="ans"><div class="ans-in"><span class="verdict v-faux">Faux</span>C'est l'arnaque au faux support technique. Aucune vraie alerte ne demande d'appeler un numéro affiché à l'écran. On ferme la fenêtre (ou on redémarre) et on ne rappelle jamais.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== RESSOURCES ===================== -->
+<section id="ressources">
+  <div class="wrap">
+    <div class="read sec-head reveal">
+      <span class="eyebrow">Annuaire officiel</span>
+      <h2>Les ressources à connaître par cœur</h2>
+    </div>
+    <div class="read reveal"><p class="lead-p">Ce sont les services publics vers lesquels vous orienterez vos publics. Ayez-les toujours sous la main dans votre structure.</p></div>
+
+    <div class="res-grid reveal">
+      <div class="res">
+        <div class="rn">cybermalveillance.gouv.fr</div>
+        <div class="rt">Cybermalveillance</div>
+        <p>Le dispositif national d'assistance aux victimes. Conseils, diagnostic, mise en relation avec des professionnels. La première adresse à donner.</p>
+      </div>
+      <div class="res">
+        <div class="rn">17cyber.gouv.fr</div>
+        <div class="rt">17Cyber</div>
+        <p>Le guichet unique en ligne pour les victimes d'actes de cybermalveillance : être écouté, diagnostiquer et être orienté vers les bonnes démarches.</p>
+      </div>
+      <div class="res">
+        <div class="rn">cnil.fr</div>
+        <div class="rt">CNIL</div>
+        <p>L'autorité des données personnelles. Pour connaître et exercer ses droits (RGPD) : accès, rectification, suppression, réclamation.</p>
+      </div>
+      <div class="res">
+        <div class="rn">internet-signalement.gouv.fr</div>
+        <div class="rt">PHAROS</div>
+        <p>La plateforme pour signaler des contenus ou comportements illicites rencontrés en ligne (escroqueries, contenus illégaux).</p>
+      </div>
+      <div class="res">
+        <div class="rn">Numéro 3018</div>
+        <div class="rt">3018 — Violences numériques</div>
+        <p>Le numéro national contre le cyberharcèlement, en particulier pour les jeunes. Écoute, conseil et aide au retrait de contenus.</p>
+      </div>
+      <div class="res">
+        <div class="rn">Numéro 33700</div>
+        <div class="rt">33700 — SMS &amp; appels frauduleux</div>
+        <p>Pour signaler par SMS les messages et appels indésirables ou frauduleux. Un geste simple à enseigner aux usagers.</p>
+      </div>
+      <div class="res">
+        <div class="rn">signal-spam.fr</div>
+        <div class="rt">Signal Spam</div>
+        <p>Pour signaler les courriels indésirables et d'hameçonnage reçus dans sa boîte mail.</p>
+      </div>
+      <div class="res">
+        <div class="rn">service-public.fr · pix.fr</div>
+        <div class="rt">Service-Public &amp; Pix</div>
+        <p>Le portail officiel des démarches, et Pix pour évaluer et développer les compétences numériques des publics.</p>
+      </div>
+    </div>
+    <div class="read reveal" style="margin-top:1.4rem"><p style="font-size:.86rem;color:var(--ivory-faint)">Les numéros et adresses des services publics évoluent : vérifiez-les périodiquement et gardez une fiche à jour affichée dans votre structure.</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== GLOSSAIRE ===================== -->
+<section id="glossaire">
+  <div class="wrap read">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Vocabulaire</span>
+      <h2>Le glossaire du débutant</h2>
+    </div>
+    <div class="gloss reveal">
+      <dl>
+        <dt>Hameçonnage / Phishing</dt>
+        <dd>Message frauduleux imitant un organisme connu pour voler identifiants, données ou argent. La menace la plus fréquente pour le grand public.</dd>
+        <dt>Rançongiciel / Ransomware</dt>
+        <dd>Logiciel malveillant qui bloque les fichiers et réclame une rançon. La sauvegarde régulière est la meilleure protection.</dd>
+        <dt>Double authentification / 2FA</dt>
+        <dd>Deuxième preuve d'identité (code par SMS ou application) en plus du mot de passe. Une seconde serrure sur un compte.</dd>
+        <dt>Phrase de passe</dt>
+        <dd>Mot de passe fait de plusieurs mots sans lien : long, solide et facile à mémoriser.</dd>
+        <dt>Gestionnaire de mots de passe</dt>
+        <dd>Coffre-fort numérique qui retient tous les mots de passe. On ne mémorise qu'un seul mot de passe maître.</dd>
+        <dt>RGPD</dt>
+        <dd>Règlement européen sur la protection des données personnelles. Il donne à chacun des droits sur ses données.</dd>
+        <dt>Donnée personnelle</dt>
+        <dd>Toute information qui identifie une personne : nom, adresse, numéro, photo, mais aussi historique et localisation.</dd>
+        <dt>FranceConnect</dt>
+        <dd>Service de l'État permettant de se connecter aux sites publics avec un compte déjà existant, de façon sécurisée.</dd>
+        <dt>Faux support technique</dt>
+        <dd>Arnaque affichant une fausse alerte (« votre PC est infecté, appelez ce numéro ») pour piéger la victime.</dd>
+        <dt>Usurpation d'identité</dt>
+        <dd>Se faire passer pour quelqu'un (compte piraté, faux profil) afin de tromper son entourage ou des services.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Obsidienne <span class="dot">&amp;</span> Or</div>
+        <p class="foot-note">Cours conçu pour les stagiaires grands débutants de la formation Médiateur Numérique. Il vise directement la compétence « Sécuriser les pratiques numériques des publics » et l'activité de sensibilisation et de prévention des risques numériques, cœur du bloc BC02.</p>
+      </div>
+      <div class="foot-meta">
+        <b>Centre de formation MODE 83</b><br>
+        Draguignan (Var)<br>
+        Titre pro Médiateur Numérique<br>
+        <b>RNCP 40695</b> · Bloc BC02<br>
+        Formateur : Jean-Claude Lugo<br>
+        Édition 2026
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  // Scroll progress
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?(h.scrollTop/max)*100:0;
+    bar.style.width=p+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  // Reveal on scroll
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+
+  // Quiz reveal
+  document.querySelectorAll('.q .qbtn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var q=btn.closest('.q');
+      var open=q.getAttribute('open-state')==='1';
+      q.setAttribute('open-state',open?'0':'1');
+      btn.setAttribute('aria-expanded',open?'false':'true');
+      var toggle=btn.querySelector('.qtoggle');
+      if(toggle) toggle.textContent=open?'Réponse':'Masquer';
+    });
+  });
+})();
+</script>
+
+
+<script>
+/* AJOUT — logique de la bascule clair/sombre (le script d'origine reste inchangé) */
+(function(){
+  "use strict";
+  var root=document.documentElement;
+  var btn=document.getElementById('themeToggle');
+  if(!btn) return;
+  var label=btn.querySelector('.tt-label');
+
+  function sync(){
+    var isLight=root.getAttribute('data-theme')==='light';
+    // le bouton propose TOUJOURS l'autre thème
+    var next=isLight?'sombre':'clair';
+    btn.setAttribute('aria-label','Passer en mode '+next);
+    if(label) label.textContent='Mode '+next;
+  }
+
+  function apply(theme,persist){
+    root.setAttribute('data-theme',theme);
+    if(persist){ try{ localStorage.setItem('theme',theme); }catch(e){} }
+    sync();
+  }
+
+  sync();
+
+  btn.addEventListener('click',function(){
+    var isLight=root.getAttribute('data-theme')==='light';
+    apply(isLight?'dark':'light',true);
+  });
+
+  // suit le réglage système tant que l'utilisateur n'a pas choisi manuellement
+  try{
+    var mq=window.matchMedia('(prefers-color-scheme:light)');
+    var listener=function(e){
+      var chosen=null; try{ chosen=localStorage.getItem('theme'); }catch(_){}
+      if(!chosen){ apply(e.matches?'light':'dark',false); }
+    };
+    if(mq.addEventListener){ mq.addEventListener('change',listener); }
+    else if(mq.addListener){ mq.addListener(listener); }
+  }catch(e){}
+})();
+</script>
+
+<!-- ===================== AJOUT — BOUTON RETOUR HAUT DE PAGE (autonome, WCAG AA/AAA) ===================== -->
+<style>
+  /* Reprend les variables « Obsidienne & Or » : s'adapte donc seul au clair/sombre et à prefers-contrast */
+  .back-to-top{
+    position:fixed; right:.85rem; bottom:.85rem; z-index:65;
+    display:inline-flex; align-items:center; justify-content:center;
+    width:48px; height:48px; min-width:44px; min-height:44px;   /* cible tactile ≥44px (WCAG 2.5.5) */
+    color:var(--gold); background:var(--obsidian-2);
+    border:1px solid var(--line); border-radius:50%;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+    box-shadow:0 8px 24px -12px rgba(0,0,0,.7), inset 0 0 0 1px var(--line-soft);
+    opacity:0; visibility:hidden; transform:translateY(12px) scale(.92);
+    transition:opacity .3s ease, transform .3s ease, visibility .3s ease,
+               background .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .back-to-top.is-visible{opacity:1; visibility:visible; transform:none}
+  .back-to-top:hover{
+    color:var(--gold-bright); background:var(--obsidian-3);
+    border-color:var(--gold-deep); transform:translateY(-2px);
+    box-shadow:0 12px 30px -12px rgba(0,0,0,.75), 0 0 18px -6px var(--gold);
+  }
+  .back-to-top:active{transform:translateY(0)}
+  .back-to-top svg{width:1.35rem; height:1.35rem; flex:none}
+
+  /* Renfort de bordure pour les personnes demandant plus de contraste (malvoyants) */
+  @media (prefers-contrast:more){ .back-to-top{border-width:2px} }
+
+  /* Respect de prefers-reduced-motion : plus de glissement/zoom */
+  @media (prefers-reduced-motion:reduce){
+    .back-to-top{transition:opacity .2s ease, visibility .2s ease}
+    .back-to-top.is-visible,
+    .back-to-top:hover{transform:none}
+  }
+</style>
+
+<button id="backToTop" class="back-to-top" type="button"
+        aria-label="Revenir en haut de la page" title="Haut de page">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 19V6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M6 12l6-6 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+  var btn=document.getElementById('backToTop');
+  if(!btn) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function toggle(){
+    if(window.pageYOffset>600){ btn.classList.add('is-visible'); }
+    else{ btn.classList.remove('is-visible'); }
+  }
+  window.addEventListener('scroll',toggle,{passive:true});
+  toggle();
+  btn.addEventListener('click',function(){
+    window.scrollTo({top:0,left:0,behavior:reduce?'auto':'smooth'});
+  });
+})();
+</script>
+<!-- ===================== FIN AJOUT ===================== -->
+
+<!-- ===================== AJOUT — BARRE DE DÉFILEMENT « Obsidienne & Or » (Chrome / WebKit uniquement) ===================== -->
+<style>
+  /* Garde la barre toujours présente (évite les sauts de mise en page) — uniquement là où le style WebKit s'applique */
+  @supports selector(::-webkit-scrollbar){
+    html{ overflow-y:scroll; }
+  }
+
+  /* Largeur de la barre — assez large pour être bien visible et facile à saisir */
+  ::-webkit-scrollbar{ width:14px; height:14px; }
+
+  /* Le rail : reprend le fond des cartes de la page (s'adapte seul au clair/sombre) */
+  ::-webkit-scrollbar-track{
+    background:var(--obsidian-2);
+    border-left:1px solid var(--line-soft);
+  }
+
+  /* La poignée dorée : au moins 100px de haut, facile à attraper */
+  ::-webkit-scrollbar-thumb{
+    min-height:100px;
+    background:linear-gradient(180deg, var(--gold-deep), var(--gold-bright));
+    border:3px solid var(--obsidian-2);   /* marge qui détache la poignée du rail */
+    border-radius:2rem;
+    background-clip:padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover{
+    background:linear-gradient(180deg, var(--gold), var(--gold-bright));
+  }
+  ::-webkit-scrollbar-thumb:active{ background:var(--gold-bright); }
+
+  /* Jonction des deux barres (coin bas-droit) */
+  ::-webkit-scrollbar-corner{ background:var(--obsidian-2); }
+
+  /* Renfort de contraste pour les personnes qui le demandent (malvoyants) */
+  @media (prefers-contrast:more){
+    ::-webkit-scrollbar-track{ background:var(--obsidian); }
+    ::-webkit-scrollbar-thumb{
+      background:var(--gold-bright);
+      border-width:2px;
+    }
+  }
+</style>
+<!-- ===================== FIN AJOUT ===================== -->
+
+<!-- ===================== AJOUT — RÉGLAGE DE LA TAILLE DU TEXTE (A− / A / A+) ===================== -->
+<style>
+  .text-size{
+    position:fixed; left:.85rem; top:.85rem; z-index:65;
+    display:inline-flex; align-items:center; gap:.35rem;
+    padding:.4rem; background:var(--obsidian-2);
+    border:1px solid var(--line); border-radius:2rem;
+    box-shadow:0 8px 24px -12px rgba(0,0,0,.7);
+  }
+  .text-size button{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:44px; min-height:44px; padding:0 .55rem;   /* cible tactile ≥44px (WCAG 2.5.5) */
+    font-family:var(--mono); font-weight:600; line-height:1;
+    color:var(--gold); background:transparent;
+    border:1px solid var(--line); border-radius:1.4rem;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:background .2s ease, border-color .2s ease, color .2s ease, transform .12s ease;
+  }
+  /* Tailles fixes en px : le panneau reste compact même quand la page est agrandie */
+  .text-size .ts-minus{ font-size:16px }
+  .text-size .ts-reset{ font-size:12px; letter-spacing:.05em; text-transform:uppercase }
+  .text-size .ts-plus{ font-size:20px }
+
+  .text-size button:hover{ background:var(--obsidian-3); border-color:var(--gold-deep); color:var(--gold-bright) }
+  .text-size button:active{ transform:translateY(1px) }
+  .text-size button:disabled{ opacity:.4; cursor:not-allowed }
+
+  /* Message d'état lu par les lecteurs d'écran, invisible à l'œil */
+  .text-size .ts-status{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+
+  /* Renfort de contraste pour les personnes qui le demandent (malvoyants) */
+  @media (prefers-contrast:more){
+    .text-size{ border-width:2px }
+    .text-size button{ border-width:2px }
+  }
+  /* Respect de prefers-reduced-motion */
+  @media (prefers-reduced-motion:reduce){
+    .text-size button{ transition:background .2s ease, border-color .2s ease, color .2s ease }
+    .text-size button:active{ transform:none }
+  }
+</style>
+
+<div class="text-size" role="group" aria-label="Ajuster la taille du texte">
+  <button id="tsDec" class="ts-minus" type="button" aria-label="Diminuer la taille du texte" title="Diminuer le texte">A&#8722;</button>
+  <button id="tsReset" class="ts-reset" type="button" aria-label="Rétablir la taille du texte par défaut" title="Taille par défaut">A</button>
+  <button id="tsInc" class="ts-plus" type="button" aria-label="Augmenter la taille du texte" title="Augmenter le texte">A+</button>
+  <span id="tsStatus" class="ts-status" role="status" aria-live="polite"></span>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement;
+  var dec=document.getElementById('tsDec');
+  var res=document.getElementById('tsReset');
+  var inc=document.getElementById('tsInc');
+  var status=document.getElementById('tsStatus');
+  if(!dec||!inc) return;
+
+  var MIN=14, MAX=26, STEP=2, BASE=16;   /* px appliqués à la racine ; tout le texte en rem/clamp suit */
+  var size=BASE;
+  try{ var s=parseInt(localStorage.getItem('textSize'),10); if(s>=MIN && s<=MAX){ size=s; } }catch(e){}
+
+  function apply(persist){
+    root.style.fontSize=size+'px';
+    dec.disabled=(size<=MIN);
+    inc.disabled=(size>=MAX);
+    if(status){ status.textContent='Taille du texte : '+Math.round(size/BASE*100)+'%'; }
+    if(persist){ try{ localStorage.setItem('textSize',size); }catch(e){} }
+  }
+  apply(false);
+
+  dec.addEventListener('click',function(){ size=Math.max(MIN,size-STEP); apply(true); });
+  inc.addEventListener('click',function(){ size=Math.min(MAX,size+STEP); apply(true); });
+  if(res){ res.addEventListener('click',function(){ size=BASE; apply(true); }); }
+})();
+</script>
+<!-- ===================== FIN AJOUT ===================== -->
+
+<!-- ===================== AJOUT — DÉGAGER LE HAUT DE PAGE SOUS LES BOUTONS (petits écrans) ===================== -->
+<style>
+  /* Sur les grands écrans, les boutons sont dans les coins et ne gênent pas :
+     on ne réserve l'espace que lorsque la fenêtre devient étroite.
+     Le contenu descend sous la bande des boutons ; les boutons, eux, restent fixés en haut. */
+  @media (max-width:1024px){
+    body{ padding-top:5rem; }          /* ≈ hauteur des boutons + marge de sécurité */
+  }
+  @media (max-width:520px){
+    body{ padding-top:4.75rem; }        /* la bascule passe en icône seule : un peu moins d'espace suffit */
+  }
+</style>
+<!-- ===================== FIN AJOUT ===================== -->
+</body>
+</html>
